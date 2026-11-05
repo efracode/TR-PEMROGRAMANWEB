@@ -66,7 +66,7 @@ TR-PEMROGRAMANWEB/
 
 ---
 
-### ⬜ [1.2] Migration: tabel `categories` — **Teo** | Issue #2
+### ✅ [1.2] Migration: tabel `categories` — **Teo** | Issue #2
 **BUAT file baru:**
 ```
 database/migrations/XXXX_XX_XX_create_categories_table.php
@@ -79,7 +79,7 @@ php artisan make:migration create_categories_table
 
 ---
 
-### ⬜ [1.3] Migration: tabel `products` — **Teo** | Issue #3
+### ✅ [1.3] Migration: tabel `products` — **Teo** | Issue #3
 **BUAT file baru:**
 ```
 database/migrations/XXXX_XX_XX_create_products_table.php
@@ -92,7 +92,7 @@ php artisan make:migration create_products_table
 
 ---
 
-### ⬜ [1.4] Migration: tabel `stock_logs` — **Teo** | Issue #4
+### ✅ [1.4] Migration: tabel `stock_logs` — **Teo** | Issue #4
 **BUAT file baru:**
 ```
 database/migrations/XXXX_XX_XX_create_stock_logs_table.php
@@ -105,7 +105,7 @@ php artisan make:migration create_stock_logs_table
 
 ---
 
-### ⬜ [1.5] Migration: tabel `transactions` — **Sokha** | Issue #5
+### ✅ [1.5] Migration: tabel `transactions` — **Sokha** | Issue #5
 **BUAT file baru:**
 ```
 database/migrations/XXXX_XX_XX_create_transactions_table.php
@@ -118,7 +118,7 @@ php artisan make:migration create_transactions_table
 
 ---
 
-### ⬜ [1.6] Migration: tabel `transaction_items` — **Sokha** | Issue #6
+### ✅ [1.6] Migration: tabel `transaction_items` — **Sokha** | Issue #6
 **BUAT file baru:**
 ```
 database/migrations/XXXX_XX_XX_create_transaction_items_table.php
@@ -132,7 +132,7 @@ php artisan make:migration create_transaction_items_table
 
 ---
 
-### ⬜ [1.7] Model: `Product` & `Category` + relasi — **Efra** | Issue #7
+### ✅ [1.7] Model: `Product` & `Category` + relasi — **Efra** | Issue #7
 **BUAT file baru:**
 ```
 app/Models/Category.php
@@ -149,7 +149,7 @@ php artisan make:model Product
 
 ---
 
-### ⬜ [1.8] Model: `Transaction`, `TransactionItem`, `StockLog` + relasi — **Efra** | Issue #8
+### ✅ [1.8] Model: `Transaction`, `TransactionItem`, `StockLog` + relasi — **Efra** | Issue #8
 **BUAT file baru:**
 ```
 app/Models/Transaction.php
@@ -169,7 +169,7 @@ php artisan make:model StockLog
 
 ---
 
-### ⬜ [1.9] Tambah kolom `role` di migration users — **Efra** | Issue #9
+### ✅ [1.9] Tambah kolom `role` di migration users — **Efra** | Issue #9
 **EDIT file yang sudah ada:**
 ```
 database/migrations/0001_01_01_000000_create_users_table.php
@@ -181,7 +181,7 @@ $table->enum('role', ['admin', 'kasir'])->default('kasir');
 
 ---
 
-### ⬜ [1.10] Seeder: kategori, produk, 2 user — **Arun** | Issue #10
+### ✅ [1.10] Seeder: kategori, produk, 2 user — **Arun** | Issue #10
 **BUAT file baru + EDIT DatabaseSeeder:**
 ```
 database/seeders/CategorySeeder.php     ← BUAT
@@ -201,7 +201,7 @@ php artisan make:seeder UserSeeder
 
 ---
 
-### ⬜ [1.11] Jalankan `migrate:fresh --seed` dan verifikasi — **Efra** | Issue #11
+### ✅ [1.11] Jalankan `migrate:fresh --seed` dan verifikasi — **Efra** | Issue #11
 **Perintah:**
 ```bash
 php artisan migrate:fresh --seed
@@ -215,7 +215,7 @@ Cek di HeidiSQL/phpMyAdmin bahwa semua tabel terbuat dan data dummy muncul.
 
 ---
 
-### ⬜ [2.1] Rapikan halaman `/login` dan `/register` — **Efra** | Issue #12
+### ✅ [2.1] Rapikan halaman `/login` dan `/register` — **Efra** | Issue #12
 **EDIT file yang sudah ada:**
 ```
 resources/views/auth/login.blade.php
@@ -225,7 +225,7 @@ Rapikan tampilan Bootstrap agar konsisten.
 
 ---
 
-### ⬜ [2.2] Redirect setelah login ke `/dashboard` — **Efra** | Issue #13
+### ✅ [2.2] Redirect setelah login ke `/dashboard` — **Efra** | Issue #13
 **EDIT file:**
 ```
 app/Http/Controllers/Auth/LoginController.php
@@ -237,7 +237,7 @@ protected $redirectTo = '/dashboard';
 
 ---
 
-### ⬜ [2.3] Sembunyikan menu admin di Blade — **Efra** | Issue #14
+### ✅ [2.3] Sembunyikan menu admin di Blade — **Efra** | Issue #14
 **EDIT file (nanti setelah layout dibuat):**
 ```
 resources/views/layouts/app.blade.php

@@ -55,17 +55,17 @@
 
 | # | Item | Status | Dikerjakan oleh |
 |:---|:---|:---:|:---|
-| 1.1 | Buat ERD (Entity Relationship Diagram) | 🔲 Belum | **Efra** |
-| 1.2 | Migration: tabel `categories` | 🔲 Belum | **Teo** |
-| 1.3 | Migration: tabel `products` (nama, SKU, harga, stok, min_stok) | 🔲 Belum | **Teo** |
-| 1.4 | Migration: tabel `stock_logs` (log masuk/keluar stok) | 🔲 Belum | **Teo** |
-| 1.5 | Migration: tabel `transactions` (penjualan) | 🔲 Belum | **Sokha** |
-| 1.6 | Migration: tabel `transaction_items` (detail per item) | 🔲 Belum | **Sokha** |
-| 1.7 | Buat Model: `Product`, `Category` beserta relasi Eloquent | 🔲 Belum | **Efra** |
-| 1.8 | Buat Model: `Transaction`, `TransactionItem`, `StockLog` beserta relasi | 🔲 Belum | **Efra** |
-| 1.9 | Tambahkan kolom `role` pada migration `users` (`admin` / `kasir`) | 🔲 Belum | **Efra** |
-| 1.10 | Buat Seeder: data dummy kategori, produk, dan 2 user (admin + kasir) | 🔲 Belum | **Arun** |
-| 1.11 | Jalankan `php artisan migrate:fresh --seed` dan verifikasi | 🔲 Belum | **Efra** |
+| 1.1 | Buat ERD (Entity Relationship Diagram) | ✅ Selesai | **Efra** |
+| 1.2 | Migration: tabel `categories` | ✅ Selesai | **Teo** |
+| 1.3 | Migration: tabel `products` (nama, SKU, harga, stok, min_stok) | ✅ Selesai | **Teo** |
+| 1.4 | Migration: tabel `stock_logs` (log masuk/keluar stok) | ✅ Selesai | **Teo** |
+| 1.5 | Migration: tabel `transactions` (penjualan) | ✅ Selesai | **Sokha** |
+| 1.6 | Migration: tabel `transaction_items` (detail per item) | ✅ Selesai | **Sokha** |
+| 1.7 | Buat Model: `Product`, `Category` beserta relasi Eloquent | ✅ Selesai | **Efra** |
+| 1.8 | Buat Model: `Transaction`, `TransactionItem`, `StockLog` beserta relasi | ✅ Selesai | **Efra** |
+| 1.9 | Tambahkan kolom `role` pada migration `users` (`admin` / `kasir`) | ✅ Selesai | **Efra** |
+| 1.10 | Buat Seeder: data dummy kategori, produk, dan 2 user (admin + kasir) | ✅ Selesai | **Arun** |
+| 1.11 | Jalankan `php artisan migrate:fresh --seed` dan verifikasi | ✅ Selesai* | **Efra** |
 
 ---
 
@@ -75,9 +75,9 @@
 
 | # | Item | Status | Dikerjakan oleh |
 |:---|:---|:---:|:---|
-| 2.1 | Pastikan halaman `/login` dan `/register` tampil rapi dengan Bootstrap | 🔲 Belum | **Efra** |
-| 2.2 | Redirect setelah login ke `/dashboard` | 🔲 Belum | **Efra** |
-| 2.3 | Sembunyikan menu admin di Blade pakai `@if(auth()->user()->role == 'admin')` | 🔲 Belum | **Efra** |
+| 2.1 | Pastikan halaman `/login` dan `/register` tampil rapi dengan Bootstrap | ✅ Selesai | **Efra** |
+| 2.2 | Redirect setelah login ke `/dashboard` | ✅ Selesai | **Efra** |
+| 2.3 | Sembunyikan menu admin di Blade pakai `@if(auth()->user()->role == 'admin')` | ✅ Selesai | **Efra** |
 | 2.4 | Blokir akses rute admin dengan cek di controller: `if(auth()->user()->role != 'admin') abort(403)` | 🔲 Belum | **Sokha** |
 | 2.5 | Halaman 403 Forbidden sederhana jika kasir akses rute admin | 🔲 Belum | **Sokha** |
 

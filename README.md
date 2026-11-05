@@ -8,6 +8,8 @@ Tugas Rancang Akhir Semester - Pemrograman Web
 
 Repository: https://github.com/efracode/TR-PEMROGRAMANWEB
 
+Panduan database lengkap: [`docs/MIGRATIONS-DAN-DATABASE.md`](docs/MIGRATIONS-DAN-DATABASE.md)
+
 ---
 
 ## Tech Stack & Versi
@@ -71,6 +73,11 @@ php artisan key:generate
 ```bash
 php artisan migrate --seed
 ```
+
+Alternatif untuk membuat tabel Fase 1 melalui phpMyAdmin: buka menu **Import**,
+pilih [`database/schema.sql`](./database/schema.sql), lalu jalankan import.
+Skrip tersebut sudah menggunakan MySQL/MariaDB dan berisi schema domain,
+akun dummy, serta tabel `sessions` untuk login berbasis database.
 
 ### 6. Build asset
 
