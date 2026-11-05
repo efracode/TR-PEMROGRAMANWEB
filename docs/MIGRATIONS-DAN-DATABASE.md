@@ -87,6 +87,11 @@ Urutan tersebut penting karena foreign key membutuhkan tabel induk yang sudah
 tersedia. Contohnya, `products.category_id` mengarah ke `categories.id`, jadi
 `categories` harus dibuat lebih dahulu.
 
+Jika migration `users` sudah pernah dijalankan sebelum kolom `role` ditambahkan,
+jalankan `php artisan migrate` kembali. Migration korektif
+`2026_11_05_000006_add_role_to_users_table` akan menambahkan kolom tersebut
+tanpa menghapus data pengguna yang sudah ada.
+
 Setiap migration memiliki dua bagian:
 
 ### `up()`
