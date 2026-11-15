@@ -32,11 +32,7 @@ class DashboardController extends Controller
         $criticalStock = Product::whereColumn('stock', '<=', 'min_stock')->get();
         $latestTransactions = Transaction::with('user')->latest()->take(5)->get();
 
-<<<<<<< HEAD
         return view('dashboard.index', compact(
-=======
-        return view('index', compact(
->>>>>>> 2abb0af (override ntn)
             'totalProducts',
             'todayTransactions',
             'todayRevenue',
