@@ -4,12 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\StockLog;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -114,7 +120,6 @@ class ProductController extends Controller
         try {
             $product->delete();
         } catch (QueryException $e) {
-            // Mis. produk masih direferensikan tabel lain (order_items, dll.)
             return redirect()
                 ->route('products.index')
                 ->with('error', 'Produk tidak dapat dihapus karena masih digunakan di data lain.');
@@ -123,5 +128,56 @@ class ProductController extends Controller
         return redirect()
             ->route('products.index')
             ->with('success', 'Produk berhasil dihapus.');
+    }
+
+    /**
+     * Form restok produk (stok masuk).
+     */
+    public function stockForm(string $id)
+    {
+        $product = Product::with('category')->findOrFail($id);
+
+        return view('products.stock', compact('product'));
+    }
+
+    /**
+     * Simpan penambahan stok produk.
+     */
+    public function stockStore(Request $request, string $id)
+    {
+        $product = Product::findOrFail($id);
+
+        $validated = $request->validate([
+            'qty'   => ['required', 'integer', 'min:1'],
+            'notes' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $product->increment('stock', $validated['qty']);
+
+        StockLog::create([
+            'product_id' => $product->id,
+            'user_id'    => auth()->id(),
+            'type'       => 'in',
+            'qty'        => $validated['qty'],
+            'notes'      => $validated['notes'] ?? 'Restok manual',
+        ]);
+
+        return redirect()
+            ->route('products.index')
+            ->with('success', "Stok produk {$product->name} berhasil ditambahkan sebanyak {$validated['qty']}.");
+    }
+
+    /**
+     * Riwayat log stok untuk produk tertentu.
+     */
+    public function stockHistory(string $id)
+    {
+        $product = Product::with('category')->findOrFail($id);
+        $logs = StockLog::where('product_id', $product->id)
+            ->with('user')
+            ->latest()
+            ->paginate(15);
+
+        return view('products.stock_history', compact('product', 'logs'));
     }
 }

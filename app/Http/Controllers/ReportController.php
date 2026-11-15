@@ -5,10 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
 use App\Models\Product;
-<<<<<<< HEAD
-=======
 use Barryvdh\DomPDF\Facade\Pdf;
->>>>>>> 2abb0af (override ntn)
 
 class ReportController extends Controller
 {
@@ -36,12 +33,9 @@ class ReportController extends Controller
             $query->whereBetween('created_at', [$startDate . ' 00:00:00', $endDate . ' 23:59:59']);
         }
 
-        $transactions = $query->latest()->paginate(15);
+        $transactions = $query->latest()->paginate(15)->withQueryString();
 
-<<<<<<< HEAD
         return view('reports.sales', compact('transactions', 'startDate', 'endDate'));
-=======
-        return view('sales', compact('transactions', 'startDate', 'endDate'));
     }
 
     /**
@@ -60,10 +54,9 @@ class ReportController extends Controller
 
         $transactions = $query->latest()->get();
 
-        $pdf = Pdf::loadView('pdf_sales', compact('transactions', 'startDate', 'endDate'));
+        $pdf = Pdf::loadView('reports.pdf_sales', compact('transactions', 'startDate', 'endDate'));
         
         return $pdf->download('laporan-penjualan-' . date('Y-m-d') . '.pdf');
->>>>>>> 2abb0af (override ntn)
     }
 
     /**
@@ -73,10 +66,7 @@ class ReportController extends Controller
     {
         $products = Product::with('category')->get();
 
-<<<<<<< HEAD
         return view('reports.stock', compact('products'));
-=======
-        return view('stock_report', compact('products'));
     }
 
     /**
@@ -86,9 +76,8 @@ class ReportController extends Controller
     {
         $products = Product::with('category')->get();
 
-        $pdf = Pdf::loadView('pdf_stock', compact('products'));
+        $pdf = Pdf::loadView('reports.pdf_stock', compact('products'));
 
         return $pdf->download('laporan-stok-' . date('Y-m-d') . '.pdf');
->>>>>>> 2abb0af (override ntn)
     }
 }

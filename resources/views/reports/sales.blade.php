@@ -26,12 +26,9 @@
                         <i class="fas fa-filter"></i> Filter Data
                     </button>
                     <a href="{{ route('reports.sales') }}" class="btn btn-secondary">Reset</a>
-<<<<<<< HEAD
-=======
                     <a href="{{ route('reports.sales.pdf', request()->query()) }}" class="btn btn-danger">
                         <i class="fas fa-file-pdf"></i> Ekspor PDF
                     </a>
->>>>>>> 2abb0af (override ntn)
                 </div>
             </form>
         </div>
