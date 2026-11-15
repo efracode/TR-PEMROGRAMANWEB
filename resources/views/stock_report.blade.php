@@ -9,9 +9,20 @@
     <div class="card shadow mb-4">
         <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
             <h6 class="m-0 font-weight-bold text-primary">Data Stok Saat Ini</h6>
+<<<<<<< HEAD
             <button onclick="window.print()" class="btn btn-sm btn-secondary">
                 <i class="fas fa-print"></i> Cetak Laporan
             </button>
+=======
+            <div>
+                <a href="{{ route('reports.stock.pdf') }}" class="btn btn-sm btn-danger">
+                    <i class="fas fa-file-pdf"></i> Ekspor PDF
+                </a>
+                <button onclick="window.print()" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-print"></i> Cetak Laporan
+                </button>
+            </div>
+>>>>>>> 2abb0af (override ntn)
         </div>
         <div class="card-body">
             <div class="table-responsive">
