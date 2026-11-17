@@ -21,6 +21,8 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $products = Product::with('category')
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
@@ -40,6 +42,8 @@ class ProductController extends Controller
      */
     public function create()
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $categories = Category::orderBy('name')->get();
 
         return view('products.create', compact('categories'));
@@ -50,6 +54,8 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'name'        => ['required', 'string', 'max:255'],
@@ -71,6 +77,8 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product = Product::with('category')->findOrFail($id);
 
         return view('products.show', compact('product'));
@@ -81,6 +89,8 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product    = Product::findOrFail($id);
         $categories = Category::orderBy('name')->get();
 
@@ -92,6 +102,8 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product = Product::findOrFail($id);
 
         $validated = $request->validate([
@@ -115,6 +127,8 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product = Product::findOrFail($id);
 
         try {
@@ -135,6 +149,8 @@ class ProductController extends Controller
      */
     public function stockForm(string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product = Product::with('category')->findOrFail($id);
 
         return view('products.stock', compact('product'));
@@ -145,6 +161,8 @@ class ProductController extends Controller
      */
     public function stockStore(Request $request, string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product = Product::findOrFail($id);
 
         $validated = $request->validate([
@@ -172,6 +190,8 @@ class ProductController extends Controller
      */
     public function stockHistory(string $id)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $product = Product::with('category')->findOrFail($id);
         $logs = StockLog::where('product_id', $product->id)
             ->with('user')

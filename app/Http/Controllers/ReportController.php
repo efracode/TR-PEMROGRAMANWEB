@@ -24,6 +24,8 @@ class ReportController extends Controller
      */
     public function sales(Request $request)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
 
@@ -43,6 +45,8 @@ class ReportController extends Controller
      */
     public function salesPdf(Request $request)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
 
@@ -64,6 +68,8 @@ class ReportController extends Controller
      */
     public function stock()
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $products = Product::with('category')->get();
 
         return view('reports.stock', compact('products'));
@@ -74,6 +80,8 @@ class ReportController extends Controller
      */
     public function stockPdf()
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
         $products = Product::with('category')->get();
 
         $pdf = Pdf::loadView('reports.pdf_stock', compact('products'));
