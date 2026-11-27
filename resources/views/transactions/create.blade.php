@@ -24,9 +24,9 @@
 
     <div class="row g-4">
         <div class="col-lg-4">
-            <div class="card shadow-sm border-0">
+            <div class="card">
                 <div class="card-header bg-white py-3">
-                    <h2 class="h6 mb-0 fw-bold text-primary">
+                    <h2 class="h6 mb-0 fw-bold text-amber">
                         <i class="bi bi-box-seam me-1"></i> Pilih Produk
                     </h2>
                 </div>
@@ -56,7 +56,7 @@
                             <label for="qty" class="form-label">Jumlah</label>
                             <input id="qty" type="number" class="form-control" min="1" value="1">
                         </div>
-                        <button id="add-to-cart" type="button" class="btn btn-primary w-100">
+                        <button id="add-to-cart" type="button" class="btn btn-amber w-100">
                             <i class="bi bi-cart-plus me-1"></i> Tambahkan ke Keranjang
                         </button>
                         <div id="cart-message" class="small text-danger mt-2" role="status" aria-live="polite"></div>
@@ -68,9 +68,9 @@
         <div class="col-lg-8">
             <form id="checkout-form" action="{{ route('transactions.store') }}" method="POST">
                 @csrf
-                <div class="card shadow-sm border-0 mb-4">
+                <div class="card mb-4">
                     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                        <h2 class="h6 mb-0 fw-bold text-primary">
+                        <h2 class="h6 mb-0 fw-bold text-amber">
                             <i class="bi bi-cart3 me-1"></i> Keranjang
                         </h2>
                         <span id="cart-count" class="badge bg-secondary">0 produk</span>
@@ -107,9 +107,9 @@
                     <div id="cart-inputs"></div>
                 </div>
 
-                <div class="card shadow-sm border-0">
+                <div class="card">
                     <div class="card-header bg-white py-3">
-                        <h2 class="h6 mb-0 fw-bold text-primary">Pembayaran</h2>
+                        <h2 class="h6 mb-0 fw-bold text-amber">Pembayaran</h2>
                     </div>
                     <div class="card-body">
                         <div class="row g-3">

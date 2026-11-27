@@ -4,7 +4,7 @@
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="h3 mb-1 text-gray-800 fw-bold">Riwayat Mutasi Stok</h1>
+            <h1 class="h3 mb-1 fw-bold">Riwayat Mutasi Stok</h1>
             <p class="text-muted small mb-0">Log seluruh aktivitas stok masuk dan keluar untuk: <strong>{{ $product->name }}</strong> (SKU: <code>{{ $product->sku }}</code>)</p>
         </div>
         <div class="d-flex gap-2">
@@ -20,7 +20,7 @@
     <!-- Summary Card -->
     <div class="row g-3 mb-4">
         <div class="col-md-4">
-            <div class="card shadow-sm border-0 border-start border-primary border-4">
+            <div class="card border-start border-primary border-4">
                 <div class="card-body">
                     <span class="text-muted small">Total Stok Saat Ini</span>
                     <h3 class="fw-bold mb-0 {{ $product->stock <= $product->min_stock ? 'text-danger' : 'text-primary' }}">{{ $product->stock }} Unit</h3>
@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card shadow-sm border-0 border-start border-warning border-4">
+            <div class="card border-start border-warning border-4">
                 <div class="card-body">
                     <span class="text-muted small">Batas Stok Minimum</span>
                     <h3 class="fw-bold mb-0 text-warning">{{ $product->min_stock }} Unit</h3>
@@ -36,7 +36,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card shadow-sm border-0 border-start border-info border-4">
+            <div class="card border-start border-info border-4">
                 <div class="card-body">
                     <span class="text-muted small">Kategori</span>
                     <h4 class="fw-bold mb-0 text-dark">{{ $product->category->name ?? '-' }}</h4>
@@ -46,7 +46,7 @@
     </div>
 
     <!-- Logs Table -->
-    <div class="card shadow-sm border-0">
+    <div class="card">
         <div class="card-header bg-white py-3">
             <h6 class="m-0 fw-bold text-primary"><i class="bi bi-clock-history me-1"></i> Log Aktivitas Stok</h6>
         </div>

@@ -7,13 +7,13 @@
         body {
             font-family: Arial, sans-serif;
             font-size: 12px;
-            color: #333;
+            color: #26221d;
             margin: 0;
             padding: 20px;
         }
         .header {
             text-align: center;
-            border-bottom: 2px solid #333;
+            border-bottom: 2px solid #b08d4c;
             padding-bottom: 10px;
             margin-bottom: 20px;
         }
@@ -25,7 +25,7 @@
         .header p {
             margin: 2px 0;
             font-size: 10px;
-            color: #666;
+            color: #766f63;
         }
         .title {
             text-align: center;
@@ -41,10 +41,11 @@
             margin-bottom: 20px;
         }
         table, th, td {
-            border: 1px solid #999;
+            border: 1px solid #d9d2c1;
         }
         th {
-            background-color: #f2f2f2;
+            background-color: #f3ead3;
+            color: #5f4a1f;
             padding: 6px;
             text-align: left;
             font-size: 11px;
@@ -139,7 +140,7 @@
     <!-- Footer Tanda Tangan & Tanggal -->
     <div class="footer">
         <div class="signature-box">
-            <p>Kota, {{ date('d F Y') }}</p>
+            <p>Kota, {{ now()->locale('id')->translatedFormat('d F Y') }}</p>
             <p>Manager Operasional,</p>
             <div class="signature-space"></div>
             <p><strong>( ____________________ )</strong></p>

@@ -4,7 +4,7 @@
 <div class="container" style="max-width: 800px;">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="h3 mb-1 text-gray-800 fw-bold">Tambah Produk Baru</h1>
+            <h1 class="h3 mb-1 fw-bold">Tambah Produk Baru</h1>
             <p class="text-muted small mb-0">Masukkan informasi detail produk ke dalam sistem inventaris.</p>
         </div>
         <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">
@@ -12,7 +12,7 @@
         </a>
     </div>
 
-    <div class="card shadow-sm border-0">
+    <div class="card">
         <div class="card-body p-4">
             <form action="{{ route('products.store') }}" method="POST">
                 @csrf
