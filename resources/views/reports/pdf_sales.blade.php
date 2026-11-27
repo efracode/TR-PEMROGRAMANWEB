@@ -2,56 +2,70 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Penjualan - {{ config('app.name', 'Toko Kami') }}</title>
+    <title>Laporan Penjualan - {{ config('app.name', 'SETAN STORE') }}</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            color: #333;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            color: #181816;
+            background-color: #FFFFFF;
             margin: 0;
-            padding: 20px;
+            padding: 24px;
         }
         .header {
-            text-align: center;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            border-bottom: 2px solid #1B4D3E;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
         }
         .header h1 {
             margin: 0;
-            font-size: 18px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
             text-transform: uppercase;
+            color: #1B4D3E;
         }
         .header p {
-            margin: 2px 0;
+            margin: 3px 0 0;
             font-size: 10px;
-            color: #666;
+            color: #5C5C56;
         }
-        .title {
-            text-align: center;
-            margin-bottom: 15px;
+        .meta {
+            margin-bottom: 14px;
         }
-        .title h2 {
+        .meta h2 {
             margin: 0;
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #181816;
+        }
+        .meta p {
+            margin: 3px 0 0;
+            font-size: 10px;
+            color: #5C5C56;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
-        table, th, td {
-            border: 1px solid #999;
+        th, td {
+            border: 1px solid #E3E3DE;
+            padding: 7px 8px;
+            font-size: 10.5px;
         }
         th {
-            background-color: #f2f2f2;
-            padding: 6px;
+            background-color: #F1F1ED;
             text-align: left;
-            font-size: 11px;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #5C5C56;
         }
-        td {
-            padding: 6px;
-            font-size: 11px;
+        .total-row th {
+            background-color: #F8F8F6;
+            color: #181816;
+            font-size: 10.5px;
         }
         .text-right {
             text-align: right;
@@ -59,92 +73,84 @@
         .text-center {
             text-align: center;
         }
+        .mono {
+            font-family: Courier, monospace;
+        }
         .footer {
-            margin-top: 30px;
+            margin-top: 28px;
             width: 100%;
-        }
-        .footer table {
-            border: none;
-        }
-        .footer td {
-            border: none;
-            padding: 0;
         }
         .signature-box {
             float: right;
             width: 200px;
             text-align: center;
+            font-size: 10.5px;
+            color: #181816;
         }
         .signature-space {
-            height: 60px;
+            height: 56px;
         }
     </style>
 </head>
 <body>
-
-    <!-- Header Nama Toko -->
     <div class="header">
-        <h1>{{ config('app.name', 'SI PENJUALAN & STOK TOKO') }}</h1>
-        <p>Jl. Raya Utama No. 123, Kota | Telp: (021) 12345678</p>
+        <h1>{{ config('app.name', 'SETAN STORE') }}</h1>
+        <p>SETAN STORE (Sokha Efra Teo Arun Nathan) - Dokumen Rekapitulasi Operasional</p>
     </div>
 
-    <!-- Judul Laporan -->
-    <div class="title">
-        <h2>LAPORAN PENJUALAN</h2>
-        @if(isset($startDate) && isset($endDate))
-            <p>Periode: {{ $startDate }} s/d {{ $endDate }}</p>
+    <div class="meta">
+        <h2>LAPORAN TRANSAKSI PENJUALAN</h2>
+        @if (isset($startDate) && isset($endDate) && $startDate && $endDate)
+            <p>Periode Filter: {{ $startDate }} s/d {{ $endDate }} | Dicetak: {{ date('d/m/Y H:i') }}</p>
         @else
-            <p>Periode: Semua Transaksi</p>
+            <p>Periode Filter: Semua Transaksi | Dicetak: {{ date('d/m/Y H:i') }}</p>
         @endif
     </div>
 
-    <!-- Data Tabel -->
     <table>
         <thead>
             <tr>
-                <th width="5%">No</th>
-                <th width="15%">No. Transaksi</th>
-                <th width="20%">Tanggal</th>
-                <th width="15%">Kasir</th>
-                <th width="20%" class="text-right">Total</th>
+                <th width="6%" class="text-center">No</th>
+                <th width="18%">No. Transaksi</th>
+                <th width="22%">Tanggal &amp; Waktu</th>
+                <th width="28%">Kasir</th>
+                <th width="26%" class="text-right">Total Pembayaran</th>
             </tr>
         </thead>
         <tbody>
             @php $grandTotal = 0; @endphp
-            @forelse($transactions as $key => $transaction)
-            <tr>
-                <td class="text-center">{{ $key + 1 }}</td>
-                <td>#TRX-{{ $transaction->id }}</td>
-                <td>{{ $transaction->created_at->format('d/m/Y H:i') }}</td>
-                <td>{{ $transaction->user->name ?? 'Kasir' }}</td>
-                <td class="text-right">Rp {{ number_format($transaction->total, 0, ',', '.') }}</td>
-            </tr>
-            @php $grandTotal += $transaction->total; @endphp
+            @forelse ($transactions as $key => $transaction)
+                <tr>
+                    <td class="text-center">{{ $key + 1 }}</td>
+                    <td class="mono">#TRX-{{ $transaction->id }}</td>
+                    <td class="mono">{{ $transaction->created_at->format('d/m/Y H:i') }}</td>
+                    <td>{{ $transaction->user->name ?? 'Kasir' }}</td>
+                    <td class="text-right">Rp {{ number_format($transaction->total, 0, ',', '.') }}</td>
+                </tr>
+                @php $grandTotal += $transaction->total; @endphp
             @empty
-            <tr>
-                <td colspan="5" class="text-center">Tidak ada data transaksi.</td>
-            </tr>
+                <tr>
+                    <td colspan="5" class="text-center">Tidak ada data transaksi pada periode ini.</td>
+                </tr>
             @endforelse
         </tbody>
-        @if(count($transactions) > 0)
-        <tfoot>
-            <tr>
-                <th colspan="4" class="text-right">Grand Total</th>
-                <th class="text-right">Rp {{ number_format($grandTotal, 0, ',', '.') }}</th>
-            </tr>
-        </tfoot>
+        @if (count($transactions) > 0)
+            <tfoot>
+                <tr class="total-row">
+                    <th colspan="4" class="text-right">Grand Total</th>
+                    <th class="text-right">Rp {{ number_format($grandTotal, 0, ',', '.') }}</th>
+                </tr>
+            </tfoot>
         @endif
     </table>
 
-    <!-- Footer Tanda Tangan & Tanggal -->
     <div class="footer">
         <div class="signature-box">
-            <p>Kota, {{ date('d F Y') }}</p>
-            <p>Manager Operasional,</p>
+            <p>{{ date('d F Y') }}</p>
+            <p>Penanggung Jawab Operasional,</p>
             <div class="signature-space"></div>
             <p><strong>( ____________________ )</strong></p>
         </div>
     </div>
-
 </body>
 </html>

@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\StockLog;
-use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
@@ -14,6 +15,13 @@ class ProductController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+        $this->middleware(function ($request, $next) {
+            if (auth()->user()?->role !== 'admin') {
+                abort(403, 'Akses ditolak. Halaman ini khusus Admin.');
+            }
+
+            return $next($request);
+        });
     }
 
     /**
@@ -27,6 +35,9 @@ class ProductController extends Controller
                     $q->where('name', 'like', "%{$search}%")
                       ->orWhere('sku', 'like', "%{$search}%");
                 });
+            })
+            ->when($request->category_id, function ($query, $categoryId) {
+                $query->where('category_id', $categoryId);
             })
             ->latest()
             ->paginate(10)
@@ -81,7 +92,7 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        $product    = Product::findOrFail($id);
+        $product = Product::findOrFail($id);
         $categories = Category::orderBy('name')->get();
 
         return view('products.edit', compact('product', 'categories'));
@@ -145,22 +156,25 @@ class ProductController extends Controller
      */
     public function stockStore(Request $request, string $id)
     {
-        $product = Product::findOrFail($id);
-
         $validated = $request->validate([
             'qty'   => ['required', 'integer', 'min:1'],
             'notes' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $product->increment('stock', $validated['qty']);
+        $product = DB::transaction(function () use ($id, $validated) {
+            $lockedProduct = Product::lockForUpdate()->findOrFail($id);
+            $lockedProduct->increment('stock', $validated['qty']);
 
-        StockLog::create([
-            'product_id' => $product->id,
-            'user_id'    => auth()->id(),
-            'type'       => 'in',
-            'qty'        => $validated['qty'],
-            'notes'      => $validated['notes'] ?? 'Restok manual',
-        ]);
+            StockLog::create([
+                'product_id' => $lockedProduct->id,
+                'user_id'    => auth()->id(),
+                'type'       => 'in',
+                'qty'        => $validated['qty'],
+                'notes'      => $validated['notes'] ?: 'Restok manual',
+            ]);
+
+            return $lockedProduct;
+        });
 
         return redirect()
             ->route('products.index')
