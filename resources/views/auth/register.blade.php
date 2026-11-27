@@ -1,15 +1,28 @@
 @extends('layouts.app')
 
 @section('content')
+<<<<<<< HEAD
 <div class="w-full max-w-md mx-auto rounded-lg border border-[#E3E3DE] bg-[#FFFFFF] p-6 sm:p-8">
     <div class="mb-6">
         <h1 class="text-xl font-bold tracking-tight text-[#181816]">Buat Akun Petugas</h1>
         <p class="mt-1.5 text-sm text-[#5C5C56]">Daftarkan akun baru untuk menggunakan sistem penjualan toko. Akun baru didaftarkan dengan peran Kasir.</p>
     </div>
+=======
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h1 class="h3 fw-bold mb-2">Buat Akun</h1>
+                        <p class="text-muted mb-0">Daftar untuk menggunakan aplikasi toko</p>
+                    </div>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
 
+<<<<<<< HEAD
         <div>
             <label for="name" class="block text-xs font-semibold text-[#181816] mb-1.5">Nama Lengkap</label>
             <input id="name"
@@ -81,6 +94,56 @@
                         class="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded text-[#5C5C56] hover:text-[#181816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]">
                     <i class="bi bi-eye text-sm"></i>
                 </button>
+=======
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Nama</label>
+                            <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+
+                            @error('name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email</label>
+                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
+
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password-confirm" class="form-label fw-semibold">Konfirmasi Password</label>
+                            <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2">Daftar</button>
+                    </form>
+
+                    @if (Route::has('login'))
+                        <p class="text-center text-muted mt-4 mb-0">
+                            Sudah punya akun?
+                            <a class="fw-semibold" href="{{ route('login') }}">Masuk</a>
+                        </p>
+                    @endif
+                </div>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
             </div>
         </div>
 

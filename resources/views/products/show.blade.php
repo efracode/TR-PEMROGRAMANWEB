@@ -5,12 +5,17 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E3E3DE] pb-5">
         <div>
+<<<<<<< HEAD
             <div class="flex items-center gap-2 text-xs font-medium text-[#5C5C56] mb-1">
                 <a href="{{ route('products.index') }}" class="hover:text-[#1B4D3E] hover:underline">Katalog Produk</a>
                 <span>/</span>
                 <span class="font-mono font-semibold text-[#181816]">{{ $product->sku }}</span>
             </div>
             <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#181816]">{{ $product->name }}</h1>
+=======
+            <h1 class="h3 mb-1 fw-bold">Detail Produk</h1>
+            <p class="text-muted small mb-0">Informasi spesifikasi dan status stok produk.</p>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
             <a href="{{ route('products.index') }}"
@@ -31,12 +36,44 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- KPI Strip for Single Product -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white border border-[#E3E3DE] rounded-lg p-5">
             <span class="text-xs font-medium text-[#5C5C56]">Harga Jual Satuan</span>
             <div class="mt-1.5 text-2xl font-semibold text-[#181816] tabular-nums">
                 Rp {{ number_format($product->price, 0, ',', '.') }}
+=======
+    <div class="card">
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="text-muted small">Nama Produk</div>
+                    <div class="fs-5 fw-bold text-dark">{{ $product->name }}</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-muted small">Kategori</div>
+                    <div class="fs-5"><span class="badge bg-secondary">{{ $product->category->name ?? '-' }}</span></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-muted small">Kode SKU</div>
+                    <div class="fs-6"><code>{{ $product->sku }}</code></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-muted small">Harga Jual</div>
+                    <div class="fs-5 fw-bold text-primary">Rp {{ number_format($product->price, 0, ',', '.') }}</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-muted small">Stok Tersedia</div>
+                    <div class="fs-4 fw-bold {{ $product->stock <= $product->min_stock ? 'text-danger' : 'text-success' }}">
+                        {{ $product->stock }} Unit
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-muted small">Batas Stok Minimum</div>
+                    <div class="fs-5 text-muted">{{ $product->min_stock }} Unit</div>
+                </div>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
             </div>
             <span class="mt-1 block text-xs text-[#5C5C56]">Kategori: {{ $product->category->name ?? '-' }}</span>
         </div>

@@ -5,17 +5,30 @@
     <title>Laporan Penjualan - {{ config('app.name', 'SETAN STORE') }}</title>
     <style>
         body {
+<<<<<<< HEAD
             font-family: Helvetica, Arial, sans-serif;
             font-size: 11px;
             color: #181816;
             background-color: #FFFFFF;
+=======
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #26221d;
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
             margin: 0;
             padding: 24px;
         }
         .header {
+<<<<<<< HEAD
             border-bottom: 2px solid #1B4D3E;
             padding-bottom: 12px;
             margin-bottom: 18px;
+=======
+            text-align: center;
+            border-bottom: 2px solid #b08d4c;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         }
         .header h1 {
             margin: 0;
@@ -28,7 +41,11 @@
         .header p {
             margin: 3px 0 0;
             font-size: 10px;
+<<<<<<< HEAD
             color: #5C5C56;
+=======
+            color: #766f63;
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         }
         .meta {
             margin-bottom: 14px;
@@ -49,6 +66,7 @@
             border-collapse: collapse;
             margin-bottom: 24px;
         }
+<<<<<<< HEAD
         th, td {
             border: 1px solid #E3E3DE;
             padding: 7px 8px;
@@ -56,6 +74,15 @@
         }
         th {
             background-color: #F1F1ED;
+=======
+        table, th, td {
+            border: 1px solid #d9d2c1;
+        }
+        th {
+            background-color: #f3ead3;
+            color: #5f4a1f;
+            padding: 6px;
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
             text-align: left;
             font-size: 9.5px;
             text-transform: uppercase;
@@ -146,8 +173,13 @@
 
     <div class="footer">
         <div class="signature-box">
+<<<<<<< HEAD
             <p>{{ date('d F Y') }}</p>
             <p>Penanggung Jawab Operasional,</p>
+=======
+            <p>Kota, {{ now()->locale('id')->translatedFormat('d F Y') }}</p>
+            <p>Manager Operasional,</p>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
             <div class="signature-space"></div>
             <p><strong>( ____________________ )</strong></p>
         </div>

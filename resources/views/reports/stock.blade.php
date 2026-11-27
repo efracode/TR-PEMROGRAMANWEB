@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+<<<<<<< HEAD
 @php
     $totalSkuCount = $products->count();
     $totalUnitsCount = $products->sum(fn($p) => max(0, $p->stock));
@@ -36,6 +37,24 @@
             <span class="text-xs font-medium text-[#5C5C56]">Total SKU Terdaftar</span>
             <div class="mt-1.5 text-2xl font-semibold text-[#181816] tabular-nums">{{ number_format($totalSkuCount, 0, ',', '.') }}</div>
             <span class="mt-1 block text-xs text-[#5C5C56]">Produk dalam katalog</span>
+=======
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0 fw-bold">Laporan Stok Produk</h1>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+            <h6 class="m-0 fw-bold text-primary">Data Stok Saat Ini</h6>
+            <div>
+                <a href="{{ route('reports.stock.pdf') }}" class="btn btn-sm btn-danger">
+                    <i class="fas fa-file-pdf"></i> Ekspor PDF
+                </a>
+                <button onclick="window.print()" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-print"></i> Cetak Laporan
+                </button>
+            </div>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
 
         <div class="bg-white border border-[#E3E3DE] rounded-lg p-5">

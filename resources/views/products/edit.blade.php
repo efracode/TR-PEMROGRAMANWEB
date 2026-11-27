@@ -5,12 +5,17 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E3E3DE] pb-5">
         <div>
+<<<<<<< HEAD
             <div class="flex items-center gap-2 text-xs font-medium text-[#5C5C56] mb-1">
                 <a href="{{ route('products.index') }}" class="hover:text-[#1B4D3E] hover:underline">Katalog Produk</a>
                 <span>/</span>
                 <span class="font-mono text-[#181816] font-semibold">{{ $product->sku }}</span>
             </div>
             <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#181816]">Edit Produk: {{ $product->name }}</h1>
+=======
+            <h1 class="h3 mb-1 fw-bold">Edit Produk</h1>
+            <p class="text-muted small mb-0">Perbarui data produk <strong>{{ $product->name }}</strong>.</p>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
         <a href="{{ route('products.index') }}"
            class="inline-flex items-center gap-2 rounded-lg border border-[#D0D0C9] bg-white px-3.5 py-2 text-xs font-semibold text-[#181816] hover:bg-[#F1F1ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] transition-colors shrink-0">
@@ -19,12 +24,20 @@
         </a>
     </div>
 
+<<<<<<< HEAD
     <form action="{{ route('products.update', $product->id) }}"
           method="POST"
           onsubmit="const btn = this.querySelector('[data-submit-btn]'); if (btn) { btn.disabled = true; }"
           class="space-y-6">
         @csrf
         @method('PUT')
+=======
+    <div class="card">
+        <div class="card-body p-4">
+            <form action="{{ route('products.update', $product->id) }}" method="POST">
+                @csrf
+                @method('PUT')
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
         <!-- Block 1: Identitas -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

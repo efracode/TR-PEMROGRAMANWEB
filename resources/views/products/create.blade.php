@@ -5,8 +5,13 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E3E3DE] pb-5">
         <div>
+<<<<<<< HEAD
             <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#181816]">Tambah Produk Baru</h1>
             <p class="mt-1 text-sm text-[#5C5C56]">Daftarkan SKU baru ke dalam master katalog dan tentukan parameter stok awalnya.</p>
+=======
+            <h1 class="h3 mb-1 fw-bold">Tambah Produk Baru</h1>
+            <p class="text-muted small mb-0">Masukkan informasi detail produk ke dalam sistem inventaris.</p>
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
         <a href="{{ route('products.index') }}"
            class="inline-flex items-center gap-2 rounded-lg border border-[#D0D0C9] bg-white px-3.5 py-2 text-xs font-semibold text-[#181816] hover:bg-[#F1F1ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] transition-colors shrink-0">
@@ -15,6 +20,7 @@
         </a>
     </div>
 
+<<<<<<< HEAD
     @if ($categories->isEmpty())
         <div role="alert" class="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E] flex flex-wrap items-center justify-between gap-3">
             <span>Belum ada kategori produk tersedia. Buat kategori terlebih dahulu sebelum menambahkan produk.</span>
@@ -23,6 +29,12 @@
             </a>
         </div>
     @endif
+=======
+    <div class="card">
+        <div class="card-body p-4">
+            <form action="{{ route('products.store') }}" method="POST">
+                @csrf
+>>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
     <form action="{{ route('products.store') }}"
           method="POST"
