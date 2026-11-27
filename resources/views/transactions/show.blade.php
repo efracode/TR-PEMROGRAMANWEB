@@ -17,7 +17,7 @@
         </div>
     </div>
 
-    <div class="card shadow-sm border-0 receipt">
+    <div class="card receipt">
         <div class="card-body p-4">
             <div class="text-center mb-4">
                 <h2 class="h4 fw-bold mb-1">{{ config('app.name', 'Sistem Toko') }}</h2>
@@ -27,7 +27,7 @@
             <div class="row g-2 mb-4">
                 <div class="col-sm-6"><strong>No. Transaksi:</strong> #{{ $transaction->id }}</div>
                 <div class="col-sm-6"><strong>Tanggal:</strong> {{ $transaction->created_at->format('d/m/Y H:i:s') }}</div>
-                <div class="col-sm-6"><strong>Kasir:</strong> {{ $transaction->user->name }}</div>
+                <div class="col-sm-6"><strong>Kasir:</strong> {{ $transaction->user->name ?? '-' }}</div>
             </div>
 
             <div class="table-responsive">

@@ -4,7 +4,7 @@
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="h3 mb-1 text-gray-800 fw-bold">Manajemen Produk &amp; Stok</h1>
+            <h1 class="h3 mb-1 fw-bold">Manajemen Produk &amp; Stok</h1>
             <p class="text-muted small mb-0">Kelola katalog produk, pantau stok terkini, dan lakukan penambahan stok (restok).</p>
         </div>
         <a href="{{ route('products.create') }}" class="btn btn-primary">
@@ -13,7 +13,7 @@
     </div>
 
     <!-- Search & Filter Card -->
-    <div class="card shadow-sm mb-4 border-0">
+    <div class="card mb-4">
         <div class="card-body">
             <form action="{{ route('products.index') }}" method="GET" class="row g-2 align-items-center">
                 <div class="col-md-9">
@@ -35,7 +35,7 @@
     </div>
 
     <!-- Product Table Card -->
-    <div class="card shadow-sm border-0">
+    <div class="card">
         <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
             <h6 class="m-0 fw-bold text-primary"><i class="bi bi-box-seam me-1"></i> Daftar Produk</h6>
             <span class="badge bg-light text-dark border">Total: {{ $products->total() }} Produk</span>

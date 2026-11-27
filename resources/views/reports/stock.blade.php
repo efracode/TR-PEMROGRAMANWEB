@@ -3,12 +3,12 @@
 @section('content')
 <div class="container-fluid p-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Laporan Stok Produk</h1>
+        <h1 class="h3 mb-0 fw-bold">Laporan Stok Produk</h1>
     </div>
 
-    <div class="card shadow mb-4">
+    <div class="card mb-4">
         <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
-            <h6 class="m-0 font-weight-bold text-primary">Data Stok Saat Ini</h6>
+            <h6 class="m-0 fw-bold text-primary">Data Stok Saat Ini</h6>
             <div>
                 <a href="{{ route('reports.stock.pdf') }}" class="btn btn-sm btn-danger">
                     <i class="fas fa-file-pdf"></i> Ekspor PDF

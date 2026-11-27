@@ -7,7 +7,7 @@
             <h1 class="h3 mb-1 fw-bold">Riwayat Transaksi</h1>
             <p class="text-muted mb-0">Lihat transaksi dan cetak kembali struk.</p>
         </div>
-        <a href="{{ route('transactions.create') }}" class="btn btn-primary">
+        <a href="{{ route('transactions.create') }}" class="btn btn-amber">
             <i class="bi bi-plus-circle me-1"></i> Transaksi Baru
         </a>
     </div>
