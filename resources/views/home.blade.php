@@ -1,30 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<<<<<<< HEAD
 <div class="rounded-lg border border-[#E3E3DE] bg-[#FFFFFF] p-6">
     @if (session('status'))
         <div class="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2.5 text-xs font-medium text-[#166534]" role="alert">
             {{ session('status') }}
-=======
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-5">
-            <div class="card">
-                <div class="card-body p-4 p-md-5 text-center">
-                    @if (session('status'))
-                        <div class="alert alert-success text-start" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <h1 class="h3 fw-bold mb-2">Selamat datang, {{ Auth::user()->name }}</h1>
-                    <p class="text-muted mb-4">Kamu sudah masuk. Lanjutkan ke dashboard untuk melihat ringkasan toko.</p>
-
-                    <a href="{{ route('dashboard') }}" class="btn btn-primary px-4 py-2">Buka Dashboard</a>
-                </div>
-            </div>
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
     @endif
 

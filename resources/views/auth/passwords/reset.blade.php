@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<<<<<<< HEAD
 <div class="w-full max-w-md mx-auto rounded-lg border border-[#E3E3DE] bg-[#FFFFFF] p-6 sm:p-8">
     <div class="mb-6">
         <h1 class="text-xl font-bold tracking-tight text-[#181816]">Atur Password Baru</h1>
@@ -11,20 +10,6 @@
     <form method="POST" action="{{ route('password.update') }}" class="space-y-4">
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">
-=======
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-6">
-            <div class="card">
-                <div class="card-body p-4 p-md-5">
-                    <div class="text-center mb-4">
-                        <h1 class="h3 fw-bold mb-2">Atur Ulang Password</h1>
-                        <p class="text-muted mb-0">Buat password baru untuk akunmu.</p>
-                    </div>
-
-                    <form method="POST" action="{{ route('password.update') }}">
-                        @csrf
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
         <div>
             <label for="email" class="block text-xs font-semibold text-[#181816] mb-1.5">Alamat Email</label>
@@ -41,7 +26,6 @@
             @enderror
         </div>
 
-<<<<<<< HEAD
         <div>
             <label for="password" class="block text-xs font-semibold text-[#181816] mb-1.5">Password Baru</label>
             <div class="relative">
@@ -80,38 +64,6 @@
                         class="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded text-[#5C5C56] hover:text-[#181816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]">
                     <i class="bi bi-eye text-sm"></i>
                 </button>
-=======
-                        <div class="mb-3">
-                            <label for="email" class="form-label fw-semibold">Email</label>
-                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
-
-                            @error('email')
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $message }}</strong>
-                                </span>
-                            @enderror
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="password" class="form-label fw-semibold">Password Baru</label>
-                            <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
-
-                            @error('password')
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $message }}</strong>
-                                </span>
-                            @enderror
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="password-confirm" class="form-label fw-semibold">Konfirmasi Password</label>
-                            <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
-                        </div>
-
-                        <button type="submit" class="btn btn-primary w-100 py-2">Simpan Password Baru</button>
-                    </form>
-                </div>
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
             </div>
         </div>
 

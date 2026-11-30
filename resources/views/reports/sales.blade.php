@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<<<<<<< HEAD
 @php
     $pageRevenue = $transactions->getCollection()->sum('total');
     $pageItemsSold = $transactions->getCollection()->sum(fn($t) => $t->items->sum('qty'));
@@ -86,40 +85,10 @@
                     <a href="{{ route('reports.sales') }}"
                        class="inline-flex items-center rounded-lg border border-[#D0D0C9] bg-white px-3 py-1.5 text-xs font-semibold text-[#5C5C56] hover:bg-[#F1F1ED] hover:text-[#181816] transition-colors">
                         Reset
-=======
-<div class="container-fluid p-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0 fw-bold">Laporan Penjualan</h1>
-    </div>
-
-    <!-- Filter Card -->
-    <div class="card mb-4">
-        <div class="card-header py-3 bg-white">
-            <h6 class="m-0 fw-bold text-primary">Filter Periode Tanggal</h6>
-        </div>
-        <div class="card-body">
-            <form action="{{ route('reports.sales') }}" method="GET" class="row g-3 align-items-end">
-                <div class="col-md-4">
-                    <label for="start_date" class="form-label fw-bold">Dari Tanggal</label>
-                    <input type="date" class="form-control" id="start_date" name="start_date" value="{{ $startDate ?? '' }}">
-                </div>
-                <div class="col-md-4">
-                    <label for="end_date" class="form-label fw-bold">Sampai Tanggal</label>
-                    <input type="date" class="form-control" id="end_date" name="end_date" value="{{ $endDate ?? '' }}">
-                </div>
-                <div class="col-md-4 d-flex gap-2">
-                    <button type="submit" class="btn btn-amber">
-                        <i class="fas fa-filter"></i> Filter Data
-                    </button>
-                    <a href="{{ route('reports.sales') }}" class="btn btn-secondary">Reset</a>
-                    <a href="{{ route('reports.sales.pdf', request()->query()) }}" class="btn btn-danger">
-                        <i class="fas fa-file-pdf"></i> Ekspor PDF
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
                     </a>
                 @endif
             </form>
 
-<<<<<<< HEAD
             <!-- Quick Period Shortcut Links -->
             <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-medium text-[#5C5C56] mr-1">Periode:</span>
@@ -180,41 +149,6 @@
                                             <strong class="font-semibold text-[#181816]">{{ $item->product->name ?? 'Produk' }}</strong>
                                             <span class="font-mono text-[#5C5C56] tabular-nums">{{ $item->qty }} &times; Rp {{ number_format($item->price, 0, ',', '.') }}</span>
                                         </span>
-=======
-    <!-- Table Transactions -->
-    <div class="card mb-4">
-        <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
-            <h6 class="m-0 fw-bold text-primary">Data Transaksi</h6>
-            @if($startDate && $endDate)
-                <span class="badge bg-info text-dark">Periode: {{ $startDate }} s/d {{ $endDate }}</span>
-            @endif
-        </div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered table-striped" width="100%" cellspacing="0">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>No</th>
-                            <th>No. Transaksi</th>
-                            <th>Tanggal & Waktu</th>
-                            <th>Kasir</th>
-                            <th>Total Pembayaran</th>
-                            <th>Detail Barang</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($transactions as $key => $transaction)
-                        <tr>
-                            <td>{{ $transactions->firstItem() + $key }}</td>
-                            <td><strong>#TRX-{{ $transaction->id }}</strong></td>
-                            <td>{{ $transaction->created_at->format('d/m/Y H:i') }}</td>
-                            <td>{{ $transaction->user->name ?? 'Kasir' }}</td>
-                            <td>Rp {{ number_format($transaction->total, 0, ',', '.') }}</td>
-                            <td>
-                                <ul class="mb-0 ps-3">
-                                    @foreach($transaction->items as $item)
-                                        <li>{{ $item->product->name ?? 'Produk' }} ({{ $item->qty }}x @ Rp {{ number_format($item->price, 0, ',', '.') }})</li>
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
                                     @endforeach
                                 </div>
                             </td>

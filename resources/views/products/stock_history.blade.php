@@ -5,7 +5,6 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E3E3DE] pb-5">
         <div>
-<<<<<<< HEAD
             <div class="flex items-center gap-2 text-xs font-medium text-[#5C5C56] mb-1">
                 <a href="{{ route('products.index') }}" class="hover:text-[#1B4D3E] hover:underline">Katalog Produk</a>
                 <span>/</span>
@@ -14,10 +13,6 @@
                 <span class="text-[#181816]">Ledger Mutasi</span>
             </div>
             <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#181816]">Ledger Mutasi Stok: {{ $product->name }}</h1>
-=======
-            <h1 class="h3 mb-1 fw-bold">Riwayat Mutasi Stok</h1>
-            <p class="text-muted small mb-0">Log seluruh aktivitas stok masuk dan keluar untuk: <strong>{{ $product->name }}</strong> (SKU: <code>{{ $product->sku }}</code>)</p>
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="{{ route('products.index') }}"
@@ -33,7 +28,6 @@
         </div>
     </div>
 
-<<<<<<< HEAD
     <!-- Product Context Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white border border-[#E3E3DE] rounded-lg p-5">
@@ -67,40 +61,6 @@
             <span class="rounded-md bg-[#F1F1ED] border border-[#E3E3DE] px-2.5 py-1 text-xs font-semibold text-[#181816] tabular-nums">
                 {{ $logs->total() }} aktivitas
             </span>
-=======
-    <!-- Summary Card -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card border-start border-primary border-4">
-                <div class="card-body">
-                    <span class="text-muted small">Total Stok Saat Ini</span>
-                    <h3 class="fw-bold mb-0 {{ $product->stock <= $product->min_stock ? 'text-danger' : 'text-primary' }}">{{ $product->stock }} Unit</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-start border-warning border-4">
-                <div class="card-body">
-                    <span class="text-muted small">Batas Stok Minimum</span>
-                    <h3 class="fw-bold mb-0 text-warning">{{ $product->min_stock }} Unit</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card border-start border-info border-4">
-                <div class="card-body">
-                    <span class="text-muted small">Kategori</span>
-                    <h4 class="fw-bold mb-0 text-dark">{{ $product->category->name ?? '-' }}</h4>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Logs Table -->
-    <div class="card">
-        <div class="card-header bg-white py-3">
-            <h6 class="m-0 fw-bold text-primary"><i class="bi bi-clock-history me-1"></i> Log Aktivitas Stok</h6>
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
         </div>
 
         <div class="overflow-x-auto">

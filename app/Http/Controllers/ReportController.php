@@ -32,20 +32,7 @@ class ReportController extends Controller
      */
     public function sales(Request $request)
     {
-<<<<<<< HEAD
         [$query, $startDate, $endDate] = $this->filteredSalesQuery($request);
-=======
-        abort_unless(auth()->user()->role === 'admin', 403);
-
-        $startDate = $request->input('start_date');
-        $endDate = $request->input('end_date');
-
-        $query = Transaction::with(['user', 'items.product']);
-
-        if ($startDate && $endDate) {
-            $query->whereBetween('created_at', [$startDate . ' 00:00:00', $endDate . ' 23:59:59']);
-        }
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
         $transactions = $query->latest()->paginate(15)->withQueryString();
 
@@ -57,20 +44,7 @@ class ReportController extends Controller
      */
     public function salesPdf(Request $request)
     {
-<<<<<<< HEAD
         [$query, $startDate, $endDate] = $this->filteredSalesQuery($request);
-=======
-        abort_unless(auth()->user()->role === 'admin', 403);
-
-        $startDate = $request->input('start_date');
-        $endDate = $request->input('end_date');
-
-        $query = Transaction::with(['user', 'items.product']);
-
-        if ($startDate && $endDate) {
-            $query->whereBetween('created_at', [$startDate . ' 00:00:00', $endDate . ' 23:59:59']);
-        }
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
         $transactions = $query->latest()->get();
 
@@ -84,13 +58,7 @@ class ReportController extends Controller
      */
     public function stock()
     {
-<<<<<<< HEAD
         $products = Product::with('category')->orderBy('name')->get();
-=======
-        abort_unless(auth()->user()->role === 'admin', 403);
-
-        $products = Product::with('category')->get();
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
         return view('reports.stock', compact('products'));
     }
@@ -100,13 +68,7 @@ class ReportController extends Controller
      */
     public function stockPdf()
     {
-<<<<<<< HEAD
         $products = Product::with('category')->orderBy('name')->get();
-=======
-        abort_unless(auth()->user()->role === 'admin', 403);
-
-        $products = Product::with('category')->get();
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
 
         $pdf = Pdf::loadView('reports.pdf_stock', compact('products'));
 

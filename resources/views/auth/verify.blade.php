@@ -1,34 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-<<<<<<< HEAD
 <div class="w-full max-w-md mx-auto rounded-lg border border-[#E3E3DE] bg-[#FFFFFF] p-6 sm:p-8">
     <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C5DCD3] bg-[#EAF2EF] text-[#1B4D3E] mb-4">
         <i class="bi bi-envelope-check text-lg"></i>
-=======
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-6">
-            <div class="card">
-                <div class="card-body p-4 p-md-5 text-center">
-                    <h1 class="h3 fw-bold mb-2">Verifikasi Email</h1>
-
-                    @if (session('resent'))
-                        <div class="alert alert-success mt-3" role="alert">
-                            Tautan verifikasi baru sudah dikirim ke emailmu.
-                        </div>
-                    @endif
-
-                    <p class="text-muted mb-4">Sebelum melanjutkan, cek emailmu untuk tautan verifikasi. Belum menerima emailnya?</p>
-
-                    <form method="POST" action="{{ route('verification.resend') }}">
-                        @csrf
-                        <button type="submit" class="btn btn-primary px-4 py-2">Kirim Ulang Tautan</button>
-                    </form>
-                </div>
-            </div>
-        </div>
->>>>>>> 46e46def84ee90506ee799009ce88e674d350681
     </div>
     <h1 class="text-xl font-bold tracking-tight text-[#181816]">Verifikasi Alamat Email</h1>
 
