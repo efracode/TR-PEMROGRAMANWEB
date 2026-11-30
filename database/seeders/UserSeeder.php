@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
     {
         User::updateOrCreate(
             ['email' => 'admin@toko.com'],
-            ['name' => 'Admin Toko', 'password' => 'password', 'role' => 'admin'],
+            ['name' => 'Admin Toko', 'password' => 'whisky12345', 'role' => 'admin'],
         );
 
         User::updateOrCreate(
